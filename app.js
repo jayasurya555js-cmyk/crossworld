@@ -2102,6 +2102,32 @@ const GAMES = [
     renderPreview: renderClueChaserPreview
   },
   {
+    id: "doom-gambit",
+    href: "doom_gambit.html",
+    footerLabel: "Doom's Gambit",
+    badge: "Doom's Gambit",
+    categories: ["board"],
+    cardHtml: `
+      <a href="doom_gambit.html" class="dg-game-card" aria-label="Play Doom's Gambit, Latverian chess">
+        <div class="dg-card-art" aria-hidden="true">
+          <img class="dg-card-art__image" src="assets/blog/doom-gambit-background.webp" alt="" width="2160" height="1536" loading="lazy">
+          <span class="dg-card-mist"></span>
+          <span class="dg-card-eyes"><i></i><i></i></span>
+        </div>
+        <div class="dg-card-title">DOOM'S <span>GAMBIT</span></div>
+        <div class="dg-card-badges">
+          <span class="dg-badge">DARK FANTASY CHESS</span>
+          <span class="dg-mode-pill">VS DOCTOR DOOM</span>
+        </div>
+        <div class="dg-card-body">
+          <h3 class="dg-card-heading">Command. Sacrifice. Conquer.</h3>
+          <p class="dg-card-desc">Play chess against Doctor Doom in a dark-fantasy Latverian arena. Choose an AI difficulty and plan your next move.</p>
+          <span class="dg-play-cta">ENTER LATVERIA <span aria-hidden="true">→</span></span>
+        </div>
+      </a>`,
+    renderPreview: () => { }
+  },
+  {
     id: "gravity-shift",
     href: "gravity_shift.html",
     footerLabel: "Gravity Shift",
@@ -2128,6 +2154,7 @@ const GAMES = [
 ];
 
 const GAME_DISPLAY_ORDER = [
+  "doom-gambit",
   "gravity-shift",
   "neon-range",
   "slice",
