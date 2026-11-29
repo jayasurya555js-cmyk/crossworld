@@ -134,7 +134,7 @@
             <p class="home-eyebrow"><span aria-hidden="true"></span> A PLAYGROUND FOR CURIOUS MINDS</p>
             <h1 id="home-title">Play outside<br>the <span>grid.</span></h1>
             <p class="hero-description">
-              Seven little worlds. Big-brain puzzles, quick arcade runs, and
+              Eight little worlds. Big-brain puzzles, quick arcade runs, and
               classic games — all one click away, right in your browser.
             </p>
             <div class="hero-actions">
@@ -142,29 +142,30 @@
               <a class="btn btn-secondary" href="create.html">Build a crossword <span aria-hidden="true">↗</span></a>
             </div>
             <div class="hero-stats" aria-label="Crossworld highlights">
-              <div><strong>07</strong><span>worlds to explore</span></div>
-              <div><strong>0</strong><span>downloads needed</span></div>
-              <div><strong>∞</strong><span>ways to play</span></div>
+              <div><strong>8</strong><span>games to explore</span></div>
+              <div><strong>8</strong><span>word-search themes</span></div>
+              <div><strong>5–8</strong><span>crossword grid sizes</span></div>
             </div>
           </div>
 
           <div class="hero-visual">
-            <a class="hero-console" href="gravity_shift.html" aria-label="Play Gravity Shift, featured game">
+            <a class="hero-console hero-console--doom" href="doom_gambit.html" aria-label="Play Doom's Gambit, featured dark fantasy chess game">
               <div class="hero-console__top">
-                <span><i></i> CROSSWORLD / ARCADE SELECT</span>
-                <span class="hero-console__status">READY</span>
+                <span><i></i> CROSSWORLD / LATVERIAN CHESS</span>
+                <span class="hero-console__status">CHALLENGE READY</span>
               </div>
               <div class="hero-console__scene">
-                <canvas class="hero-console__preview" id="hero-gravity-preview" aria-hidden="true"></canvas>
-                <span class="hero-console__coordinates">00:07 / NEXT WORLD</span>
+                <img class="hero-doom-background" src="assets/doom-gambit-showcase.png" alt="" width="1080" height="768">
+                <span class="hero-doom-mist" aria-hidden="true"></span>
+                <span class="hero-console__coordinates">LATVERIA / YOUR MOVE</span>
               </div>
               <div class="hero-console__bottom">
-                <div><span>FEATURED WORLD</span><strong>Gravity Shift</strong></div>
-                <span class="hero-console__play">PRESS TO PLAY <b aria-hidden="true">↗</b></span>
+                <div><span>FEATURED GAME</span><strong>Doom's Gambit</strong></div>
+                <span class="hero-console__play">CHALLENGE DOOM <b aria-hidden="true">↗</b></span>
               </div>
             </a>
-            <span class="hero-float hero-float--top" aria-hidden="true">WORD<br><b>HUNT</b></span>
-            <span class="hero-float hero-float--bottom" aria-hidden="true">THINK<br><b>FAST</b></span>
+            <span class="hero-float hero-float--top" aria-hidden="true">DARK<br><b>FANTASY</b></span>
+            <span class="hero-float hero-float--bottom" aria-hidden="true">CHECK<br><b>MATE</b></span>
           </div>
         </div>
 
@@ -351,7 +352,6 @@
 renderHeader("home");
 renderFooter();
 renderGameCards("games-grid");
-renderGravityShiftPreview($("hero-gravity-preview"));
 initGameExplorer();
 initAds();
 </script>
