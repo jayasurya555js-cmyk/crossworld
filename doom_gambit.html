@@ -829,10 +829,8 @@
   .hall-backdrop { position: fixed; inset: 0; z-index: 0; background: var(--bg) center / cover no-repeat; filter: blur(26px) brightness(0.45) saturate(1.1); transform: scale(1.08); }
   main.arena-stage { position: fixed; inset: 0; z-index: 5; max-width: none; width: auto; padding: 0; display: block; overflow: hidden; }
   .stage { position: absolute; left: 50%; top: 50%; width: 1440px; height: 1024px; margin: -512px 0 0 -720px;
-    transform: scale(var(--s)); transform-origin: center center; overflow: hidden; }
-  .stage-bg { position: absolute; inset: 0; background: var(--bg) center / 100% 100% no-repeat;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
-            mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
+    transform: scale(var(--s)); transform-origin: center center; overflow: hidden;
+    background: var(--bg) center / 100% 100% no-repeat; }
   .mist-x { position: absolute; left: 0; top: 0; height: 100%; width: calc(100% + var(--tile)); pointer-events: none;
     background-repeat: repeat; background-size: var(--tile) var(--tile); animation: mistSlide var(--dur) linear infinite; will-change: transform; mix-blend-mode: screen; }
   @keyframes mistSlide { from { transform: translate3d(0,0,0); } to { transform: translate3d(calc(-1 * var(--tile)),0,0); } }
@@ -843,7 +841,7 @@
     -webkit-mask-image: linear-gradient(0deg, #000 5%, transparent); mask-image: linear-gradient(0deg, #000 5%, transparent); }
   .stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0, 4, 2, 0.45) 100%); }
 
-  .stage .board-perspective-wrapper { position: absolute; left: 457px; top: 405px; width: 494px; margin: 0; z-index: 15; }
+  .stage .board-perspective-wrapper { position: absolute; left: 473px; top: 405px; width: 494px; margin: 0; z-index: 15; }
 
   .doom-eyes-area { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
   .doom-eyes-area .eye { position: absolute; width: 15px; height: 4px; margin: -2px 0 0 -7px; border-radius: 50%;
@@ -921,7 +919,6 @@
   <!-- MAIN ARENA -->
   <main class="arena-stage">
     <div class="stage" id="stage">
-      <div class="stage-bg"></div>
       <div class="mist-x far"></div><div class="mist-x mid"></div><div class="shaft l"></div><div class="shaft r"></div><div class="mist-x wisp"></div><div class="mist-x wisp2"></div><div class="dust-wrap"><span class="dust" style="left:49%;bottom:30%;--d:18s;--dl:-12s;--sz:2px;--dx:-31px"></span><span class="dust" style="left:76%;bottom:3%;--d:25s;--dl:-18s;--sz:2px;--dx:24px"></span><span class="dust" style="left:35%;bottom:1%;--d:16s;--dl:-13s;--sz:3px;--dx:-32px"></span><span class="dust" style="left:38%;bottom:2%;--d:27s;--dl:-1s;--sz:4px;--dx:-25px"></span><span class="dust" style="left:36%;bottom:20%;--d:15s;--dl:-18s;--sz:4px;--dx:10px"></span><span class="dust" style="left:14%;bottom:7%;--d:15s;--dl:-17s;--sz:2px;--dx:-3px"></span><span class="dust" style="left:61%;bottom:4%;--d:17s;--dl:-18s;--sz:3px;--dx:31px"></span><span class="dust" style="left:31%;bottom:3%;--d:20s;--dl:-11s;--sz:2px;--dx:30px"></span><span class="dust" style="left:16%;bottom:18%;--d:15s;--dl:-19s;--sz:2px;--dx:23px"></span><span class="dust" style="left:76%;bottom:13%;--d:24s;--dl:-14s;--sz:4px;--dx:18px"></span><span class="dust" style="left:54%;bottom:9%;--d:21s;--dl:-25s;--sz:2px;--dx:-9px"></span><span class="dust" style="left:18%;bottom:18%;--d:23s;--dl:-16s;--sz:3px;--dx:3px"></span><span class="dust" style="left:65%;bottom:9%;--d:16s;--dl:-3s;--sz:4px;--dx:13px"></span><span class="dust" style="left:29%;bottom:24%;--d:24s;--dl:-4s;--sz:3px;--dx:13px"></span><span class="dust" style="left:13%;bottom:30%;--d:16s;--dl:-24s;--sz:4px;--dx:33px"></span><span class="dust" style="left:48%;bottom:10%;--d:25s;--dl:-19s;--sz:3px;--dx:34px"></span><span class="dust" style="left:66%;bottom:2%;--d:16s;--dl:-8s;--sz:3px;--dx:-32px"></span><span class="dust" style="left:15%;bottom:23%;--d:23s;--dl:-20s;--sz:4px;--dx:17px"></span><span class="dust" style="left:44%;bottom:22%;--d:26s;--dl:-28s;--sz:3px;--dx:-38px"></span><span class="dust" style="left:67%;bottom:11%;--d:19s;--dl:-19s;--sz:2px;--dx:23px"></span><span class="dust" style="left:15%;bottom:6%;--d:23s;--dl:-4s;--sz:2px;--dx:10px"></span><span class="dust" style="left:58%;bottom:29%;--d:29s;--dl:-2s;--sz:2px;--dx:17px"></span></div>
       <div id="doomCharacter" class="doom-eyes-area"><span class="eye l"></span><span class="eye r"></span><span class="face-glow"></span></div>
       <div class="mist-x low"></div>
@@ -991,7 +988,7 @@
 function fitStage(){
   const vw=window.visualViewport ? window.visualViewport.width : window.innerWidth;
   const vh=window.visualViewport ? window.visualViewport.height : window.innerHeight;
-  const s=Math.max(vh/1024, vw/1440);
+  const s=vh > vw ? Math.min(vh/1024, vw/494) : Math.max(vh/1024, vw/1440);
   document.documentElement.style.setProperty('--s', s.toFixed(4));
 }
 window.addEventListener('resize', fitStage);
