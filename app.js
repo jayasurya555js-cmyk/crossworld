@@ -2151,9 +2151,34 @@ const GAMES = [
       </a>`,
     renderPreview: renderGravityShiftPreview
   },
+  {
+    id: "little-dot",
+    href: "little_box.html",
+    footerLabel: "Little Dot",
+    badge: "Little Dot",
+    categories: ["arcade"],
+    cardHtml: `
+      <a href="little_box.html" class="ld-game-card" aria-label="Play Little Dot, a free cavern platform arcade game">
+        <div class="ld-card-title">LITTLE <span>DOT</span></div>
+        <div class="ld-card-art">
+          <img class="ld-card-banner" src="assets/little-dot-banner.png" alt="Little Dot in a cavern beside spikes, a gear, and the glowing portal" width="972" height="402" loading="lazy">
+        </div>
+        <div class="ld-card-badges">
+          <span class="ld-badge">CAVERN PLATFORMER</span>
+          <span class="ld-mode-pill">JUMP • EXPLORE</span>
+        </div>
+        <div class="ld-card-body">
+          <h3 class="ld-card-heading">Jump. Collect. Escape!</h3>
+          <p class="ld-card-desc">Explore handcrafted chambers, collect diamonds, light checkpoints, and find the portal in an atmospheric platform arcade game.</p>
+          <span class="ld-play-cta">PLAY LITTLE DOT <span aria-hidden="true">→</span></span>
+        </div>
+      </a>`,
+    renderPreview: () => { }
+  },
 ];
 
 const GAME_DISPLAY_ORDER = [
+  "little-dot",
   "doom-gambit",
   "gravity-shift",
   "neon-range",
@@ -2513,6 +2538,7 @@ function renderFooter() {
         <div class="footer-groups">
           <nav class="footer-group" aria-labelledby="footer-popular-title">
             <h2 class="footer-heading" id="footer-popular-title">Popular</h2>
+            <a href="/little_box.html">Little Dot</a>
             <a href="/gravity_shift.html">Gravity Shift</a>
             <a href="/snakesladders-single.html">Snakes &amp; Ladders</a>
             <a href="/crossworld_neon_word_range.html">Neon Word Range</a>
