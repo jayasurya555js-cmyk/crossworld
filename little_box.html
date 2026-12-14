@@ -1713,20 +1713,22 @@
           spawn: { x: 64, y: 1120 },
           portal: { x: 386, y: 124 },
           checkpoints: [
-            { id: 'cp0', x: 376, y: 656, style: 'tripod' }
+            { id: 'cp0', x: 195, y: 656, style: 'tripod' }
           ],
           platforms: [
             { x: 28, y: 1180, w: 404, h: 24, grass: true, stalactites: false },
             { x: 28, y: 980, w: 296, h: 22, grass: true, stalactites: true },
             { x: 132, y: 816, w: 300, h: 22, grass: true, stalactites: true },
-            { x: 28, y: 656, w: 404, h: 24, grass: true, stalactites: true },
-            { x: 28, y: 486, w: 286, h: 22, grass: true, stalactites: true },
-            { x: 136, y: 326, w: 296, h: 22, grass: true, stalactites: true },
-            { x: 136, y: 164, w: 296, h: 22, grass: true, stalactites: true }
+            { x: 28, y: 656, w: 334, h: 24, grass: true, stalactites: true },
+            { x: 92, y: 486, w: 222, h: 22, grass: true, stalactites: true },
+            { x: 136, y: 326, w: 124, h: 22, grass: true, stalactites: true },
+            { x: 316, y: 326, w: 116, h: 22, grass: true, stalactites: true },
+            { x: 196, y: 164, w: 236, h: 22, grass: true, stalactites: true }
           ],
           spikes: [
             { x: 168, y: 980, w: 16, h: 26, dir: 'up', style: 'cross' },
-            { x: 248, y: 486, w: 16, h: 26, dir: 'up', style: 'cross' }
+            { x: 248, y: 486, w: 16, h: 26, dir: 'up', style: 'cross' },
+            { x: 260, y: 656, w: 16, h: 26, dir: 'up', style: 'cross' }
           ],
           steppedSpikes: [
             { x: 175, y: 1180, material: 'metal', heights: [14, 24, 34], spacing: 16 }
@@ -1743,6 +1745,7 @@
             { x: 64, y: 980, power: -805 },
             { x: 382, y: 816, power: -805 },
             { x: 64, y: 656, power: -810 },
+            { x: 344, y: 656, power: -810 },
             { x: 264, y: 486, power: -805 },
             { x: 166, y: 326, power: -805 }
           ],
@@ -3584,7 +3587,6 @@
             bp.compress = Math.max(0, bp.compress - dt * 4.5);
           }
         }
-
         // Horizontal movement
         const moveDir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
         let inBlower = false;
